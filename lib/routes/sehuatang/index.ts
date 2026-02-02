@@ -1,10 +1,12 @@
 import { load } from 'cheerio';
+import { Session } from 'impers';
 import pMap from 'p-map';
+import type { BrowserContext } from 'patchright';
 
-import { config } from '@/config';
 import type { DataItem, Route } from '@/types';
 import cache from '@/utils/cache';
-import ofetch from '@/utils/ofetch';
+import logger from '@/utils/logger';
+import { getPlaywrightPage } from '@/utils/playwright';
 import { getRouteLimit } from '@/utils/route-limit';
 import { parseDate } from '@/utils/time';
 
@@ -68,20 +70,194 @@ export const route: Route = {
 | yczp     | ztzp     | hrjp     | yzxa     | omxa     | ktdm     | ttxz     |`,
 };
 
-const getSafeId = () =>
-    cache.tryGet(
-        'sehuatang:safeid',
-        async () => {
-            const response = await ofetch(host);
-            const $ = load(response);
-            const safeId = $('script:contains("safeid")')
-                .text()
-                .match(/safeid\s*=\s*'(.+)';/)?.[1];
-            return safeId ?? '';
+// 10 minutes is the safety-net close timer; `destroy()` closes the browser right after all pages are fetched
+const browserCloseTimeout = 10 * 60 * 1000;
+const detailConcurrency = 5;
+const detailGotoTimeout = 20000;
+// TLS/HTTP2 fingerprint that passes the site's Cloudflare check without a browser process
+const httpImpersonate = 'chrome124';
+const safeCookieDomain = 'www.sehuatang.net';
+
+type DetailItem = DataItem & { link: string };
+type Feed = { title: string; link: string; item: DataItem[] };
+
+function extractSafeId(html: string): string | undefined {
+    return load(html)('script:contains("safeid")')
+        .text()
+        .match(/safeid\s*=\s*'(.+)';/)?.[1];
+}
+
+function parseDetailHtml(detailHtml: string, info: DetailItem): DataItem {
+    const $ = load(detailHtml);
+    const postMessage = $('div[id^="postmessage"], td[id^="postmessage"]').slice(0, 1);
+    const images = $(postMessage).find('img');
+    for (const image of images) {
+        const file = $(image).attr('file');
+        if (!file || file === 'undefined') {
+            $(image).replaceWith('');
+        } else {
+            $(image).replaceWith($(`<img src="${file}">`));
+        }
+    }
+    // also parse image url from `.pattl`
+    const pattl = $('.pattl');
+    const pattlImages = $(pattl).find('img');
+    for (const pattlImage of pattlImages) {
+        const file = $(pattlImage).attr('file');
+        if (!file || file === 'undefined') {
+            $(pattlImage).replaceWith('');
+        } else {
+            $(pattlImage).replaceWith($(`<img src="${file}" />`));
+        }
+    }
+    postMessage.append($(pattl));
+    $('em[onclick]').remove();
+
+    info.description = (postMessage.html() || '抓取原帖失败').replaceAll('ignore_js_op', 'div');
+    info.pubDate = parseDate($('.authi em span').attr('title') ?? '', 8);
+
+    const magnet = postMessage.find('div.blockcode li').first().text();
+    const isMag = magnet.startsWith('magnet');
+    const torrent = postMessage.find('p.attnm a').attr('href');
+
+    if (isMag) {
+        info.enclosure_url = magnet;
+        info.enclosure_type = 'application/x-bittorrent';
+    } else if (torrent) {
+        info.enclosure_url = new URL(torrent, host).href;
+        info.enclosure_type = 'application/octet-stream';
+    }
+
+    return info;
+}
+
+function parseForumHtml(forumHtml: string, limit: number) {
+    const $ = load(forumHtml);
+    const list = $('#threadlisttableid tbody[id^=normalthread]')
+        .slice(0, limit)
+        .toArray()
+        .map((item): DataItem => {
+            const $item = $(item);
+            const hasCategory = $item.find('th em a').length;
+            return {
+                title: `${hasCategory ? `[${$item.find('th em a').text()}]` : ''} ${$item.find('a.xst').text()}`,
+                link: host + $item.find('a.xst').attr('href'),
+                pubDate: parseDate($item.find('td.by').find('em span span').attr('title') ?? '', 8),
+                author: $item.find('td.by cite a').first().text(),
+            };
+        })
+        .filter((item): item is DetailItem => item.link !== undefined);
+
+    return {
+        title: `色花堂 - ${$('#pt > div:nth-child(1) > a:last-child').text()}`,
+        hasThreadList: $('#threadlisttableid').length > 0,
+        list,
+    };
+}
+
+async function buildFeed(link: string, title: string, list: DetailItem[], fetchDetail: (info: DetailItem) => Promise<DataItem>): Promise<Feed> {
+    const out = await pMap(
+        list,
+        async (info) => {
+            try {
+                return await cache.tryGet(info.link, () => fetchDetail(info));
+            } catch (error) {
+                logger.warn(`Failed to fetch the detail page ${info.link}: ${error instanceof Error ? error.message : String(error)}`);
+                return info;
+            }
         },
-        config.cache.routeExpire,
-        false
+        { concurrency: detailConcurrency }
     );
+
+    return {
+        title,
+        link,
+        item: out,
+    };
+}
+
+async function fetchDetailPage(context: BrowserContext, info: DetailItem): Promise<DataItem> {
+    const detailPage = await context.newPage();
+    try {
+        await detailPage.goto(info.link, { waitUntil: 'domcontentloaded', timeout: detailGotoTimeout });
+        return parseDetailHtml(await detailPage.content(), info);
+    } finally {
+        await detailPage.close();
+    }
+}
+
+async function fetchViaHttp(ctx, link: string): Promise<Feed | undefined> {
+    const session = new Session();
+    try {
+        const home = await session.get(host, { impersonate: httpImpersonate });
+        const safeId = home.statusCode === 200 ? extractSafeId(home.text) : undefined;
+        if (!safeId) {
+            return undefined;
+        }
+        session.cookies.set('_safe', safeId, { domain: safeCookieDomain, path: '/' });
+
+        const forum = await session.get(link, { impersonate: httpImpersonate });
+        if (forum.statusCode !== 200) {
+            return undefined;
+        }
+        const { title, hasThreadList, list } = parseForumHtml(forum.text, getRouteLimit(ctx, 25));
+        if (!hasThreadList || list.length === 0) {
+            return undefined;
+        }
+
+        return await buildFeed(link, title, list, async (info) => {
+            const detail = await session.get(info.link, { impersonate: httpImpersonate });
+            if (detail.statusCode !== 200) {
+                throw new Error(`HTTP ${detail.statusCode}`);
+            }
+            return parseDetailHtml(detail.text, info);
+        });
+    } finally {
+        await session.close();
+    }
+}
+
+async function fetchViaBrowser(ctx, link: string): Promise<Feed> {
+    // The site is behind a Cloudflare challenge and requires a `_safe` cookie (generated on the homepage)
+    // to render the thread list. Fallback for when the HTTP fingerprint fetch does not get through.
+    const { context, destroy, page } = await getPlaywrightPage(host, {
+        closeTimeout: browserCloseTimeout,
+        onBeforeLoad: async (page) => {
+            await page.route('**/*', async (route) => {
+                const request = route.request();
+                return request.resourceType() === 'document' ? await route.continue() : await route.abort();
+            });
+        },
+    });
+
+    try {
+        // Wait for the Cloudflare challenge to resolve, then extract `safeid` from the homepage
+        try {
+            await page.waitForFunction(() => document.body.getHTML().includes('safeid'), null, { timeout: 30000 });
+        } catch {
+            logger.warn(`Timed out waiting for the Cloudflare challenge to resolve on ${host}`);
+        }
+
+        const safeId = extractSafeId(await page.content());
+        if (safeId) {
+            await context.addCookies([{ name: '_safe', value: safeId, domain: safeCookieDomain, path: '/' }]);
+        } else {
+            logger.warn(`Failed to extract safeid from ${host}, the thread list may be empty`);
+        }
+
+        await page.goto(link, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        try {
+            await page.waitForSelector('#threadlisttableid', { timeout: 20000 });
+        } catch {
+            logger.warn(`Timed out waiting for the thread list on ${link}`);
+        }
+        const { title, list } = parseForumHtml(await page.content(), getRouteLimit(ctx, 25));
+
+        return await buildFeed(link, title, list, (info) => fetchDetailPage(context, info));
+    } finally {
+        await destroy();
+    }
+}
 
 async function handler(ctx) {
     const subformName = ctx.req.param('subforumid') ?? 'gqzwzm';
@@ -89,95 +265,16 @@ async function handler(ctx) {
     const type = ctx.req.param('type');
     const typefilter = type ? `&filter=typeid&typeid=${type}` : '';
     const link = `${host}forum.php?mod=forumdisplay&orderby=dateline&fid=${subformId}${typefilter}`;
-    const headers = {
-        Cookie: `_safe=${await getSafeId()};`,
-    };
 
-    const response = await ofetch(link, {
-        headers,
-    });
-    const $ = load(response);
+    try {
+        const httpFeed = await fetchViaHttp(ctx, link);
+        if (httpFeed) {
+            return httpFeed;
+        }
+        logger.warn(`HTTP fingerprint fetch did not pass the Cloudflare challenge on ${host}, falling back to browser`);
+    } catch (error) {
+        logger.warn(`HTTP fingerprint fetch failed on ${host}, falling back to browser: ${error instanceof Error ? error.message : String(error)}`);
+    }
 
-    const limit = getRouteLimit(ctx, 25);
-    const list = $('#threadlisttableid tbody[id^=normalthread]')
-        .slice(0, limit)
-        .toArray()
-        .map((item): DataItem => {
-            const $item = $(item);
-            const hasCategory = $item.find('th em a').length;
-            const dateString = $item.find('td.by').find('em span span').attr('title');
-            return {
-                title: $item.find('a.xst').text(),
-                category: hasCategory ? [$item.find('th em a').text()] : undefined,
-                link: host + $item.find('a.xst').attr('href'),
-                pubDate: dateString ? parseDate(dateString, 8) : undefined,
-                author: $item.find('td.by cite a').first().text(),
-            };
-        });
-
-    const out = await pMap(
-        list,
-        async (info) => {
-            const detail = await cache.tryGet(`${info.link}:details`, async () => {
-                const response = await ofetch(info.link!, {
-                    headers,
-                });
-
-                const $ = load(response);
-                const postMessage = $('div[id^="postmessage"], td[id^="postmessage"]').slice(0, 1);
-                if (!postMessage.length) {
-                    throw new Error(`No public post body was found at ${info.link}.`);
-                }
-                const images = $(postMessage).find('img');
-                for (const image of images) {
-                    const file = $(image).attr('file');
-                    if (!file || file === 'undefined') {
-                        $(image).replaceWith('');
-                    } else {
-                        $(image).replaceWith($(`<img src="${file}">`));
-                    }
-                }
-                // also parse image url from `.pattl`
-                const pattl = $('.pattl');
-                const pattlImages = $(pattl).find('img');
-                for (const pattlImage of pattlImages) {
-                    const file = $(pattlImage).attr('file');
-                    if (!file || file === 'undefined') {
-                        $(pattlImage).replaceWith('');
-                    } else {
-                        $(pattlImage).replaceWith($(`<img src="${file}" />`));
-                    }
-                }
-                postMessage.append($(pattl));
-                $('em[onclick]').remove();
-
-                const dateString = $('.authi em span').attr('title');
-                const detail: Partial<DataItem> = {
-                    description: postMessage.html()!.replaceAll('ignore_js_op', 'div'),
-                    pubDate: dateString ? parseDate(dateString, 8) : undefined,
-                };
-
-                const magnet = postMessage.find('div.blockcode li').first().text();
-                const isMag = magnet.startsWith('magnet');
-                const torrent = postMessage.find('p.attnm a').attr('href');
-
-                const hasEnclosureUrl = isMag || torrent !== undefined;
-                if (hasEnclosureUrl) {
-                    const enclosureUrl = isMag ? magnet : new URL(torrent!, host).href;
-                    detail.enclosure_url = enclosureUrl;
-                    detail.enclosure_type = isMag ? 'application/x-bittorrent' : 'application/octet-stream';
-                }
-
-                return detail;
-            });
-            return { ...info, ...detail, pubDate: detail.pubDate ?? info.pubDate };
-        },
-        { concurrency: 3 }
-    );
-
-    return {
-        title: `色花堂 - ${$('#pt > div:nth-child(1) > a:last-child').text()}`,
-        link,
-        item: out,
-    };
+    return await fetchViaBrowser(ctx, link);
 }

@@ -44,6 +44,25 @@ if (oxcEagerFile) {
     }
 }
 
+// koffi loads its native addon via a require inside the @koromix/koffi-<platform> package's index.js,
+// and @vercel/nft does not trace the .node file through it.
+const koffiLoaderFile = fileList.find((file) => /\/@koromix\/koffi-[^/]+\/index\.js$/.test(file));
+if (koffiLoaderFile) {
+    const koffiPackageDir = koffiLoaderFile.slice(0, koffiLoaderFile.lastIndexOf('/'));
+    const koffiEntries = await fs.readdir(path.join(projectRoot, koffiPackageDir), { recursive: true });
+    for (const entry of koffiEntries) {
+        if (!entry.endsWith('.node')) {
+            continue;
+        }
+
+        const asset = `${koffiPackageDir}/${entry}`;
+        if (!fileList.includes(asset)) {
+            fileList.push(asset);
+            console.log('Manually included koffi asset:', asset);
+        }
+    }
+}
+
 console.log('Total files need to be copied (touchable files in node_modules/):', fileList.length);
 console.log('Start copying files, destination:', resultFolder);
 try {
