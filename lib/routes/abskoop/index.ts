@@ -1,6 +1,6 @@
 import type { Route } from '@/types';
+import ofetch from '@/utils/ofetch';
 import { getRouteLimit } from '@/utils/route-limit';
-import parser from '@/utils/rss-parser';
 import { parseDate } from '@/utils/time';
 
 export const route: Route = {
@@ -25,17 +25,28 @@ export const route: Route = {
 async function handler(ctx) {
     const requestedLimit = getRouteLimit(ctx, 10);
     const limit = Math.min(Math.max(requestedLimit, 1), 100);
-    const feed = await parser.parseURL('https://www.ahhhhfs.com/feed/');
-    const items = feed.items
-        .slice(0, limit)
-        .map((item) => ({
-            title: item.title ?? '',
-            link: item.link,
-            pubDate: item.pubDate ? parseDate(item.pubDate) : undefined,
-            updated: item.isoDate ? parseDate(item.isoDate) : undefined,
-            author: item.creator ?? item.author,
-            category: item.categories,
-            description: item.content ?? item.contentSnippet,
+    const posts = await ofetch('https://www.ahhhhfs.com/wp-json/wp/v2/posts', {
+        query: {
+            per_page: limit,
+            _embed: '',
+        },
+    });
+    const items = posts
+        .map((post) => ({
+            title: post.title?.rendered ?? '',
+            link: post.link,
+            pubDate: post.date_gmt ? parseDate(`${post.date_gmt}Z`) : undefined,
+            updated: post.modified_gmt ? parseDate(`${post.modified_gmt}Z`) : undefined,
+            author:
+                post._embedded?.author
+                    ?.filter((author) => author.name)
+                    .map((author) => author.name)
+                    .join(', ') || undefined,
+            category: post._embedded?.['wp:term']
+                ?.flat()
+                .filter((term) => term.taxonomy === 'category')
+                .map((term) => term.name),
+            description: post.content?.rendered,
         }))
         .filter((item) => item.title);
 
