@@ -999,6 +999,12 @@
   "/snowpeak/us/new-arrivals": [
     "IvanWng97"
   ],
+  "/stackoverflow/": [
+    "Rjnishant530"
+  ],
+  "/stackoverflow/newsletter": [
+    "Rjnishant530"
+  ],
   "/tqyb/sncsyjxh": [
     "Fatpandac"
   ],
@@ -1504,6 +1510,9 @@
   "/openalex/:journals/:type?/:ids?": [
     "emdoe"
   ],
+  "/opensourceforu/:category?": [
+    "Rjnishant530"
+  ],
   "/openwrt/releases/:brand/:model": [
     "DIYgod"
   ],
@@ -1555,6 +1564,12 @@
   ],
   "/romielf/news/:tagId?": [
     "TonyRL"
+  ],
+  "/ruralindiaonline/articles": [
+    "Rjnishant530"
+  ],
+  "/ruralindiaonline/library/:section?": [
+    "Rjnishant530"
   ],
   "/sctv/programme/:id?/:limit?/:isFull?": [
     "nczitzk"
@@ -2035,6 +2050,12 @@
   ],
   "/myfans/user/:username": [
     "TonyRL"
+  ],
+  "/nanshanmuseum/consultIndex/:type": [
+    "magazian"
+  ],
+  "/nanshanmuseum/exhibition/topicList/:type": [
+    "magazian"
   ],
   "/nicovideo/mylist/:id": [
     "esperecyan"
@@ -2560,6 +2581,9 @@
   ],
   "/allbrightlaw/": [
     "snipersteve"
+  ],
+  "/allenai/blog": [
+    "ljh12138164"
   ],
   "/allpoetry/:order?": [
     "HenryQW"
@@ -3209,6 +3233,10 @@
   ],
   "/ccnu/yjs": [
     "shengmaosu"
+  ],
+  "/ccreports/article/:category?": [
+    "EsuRt",
+    "Fatpandac"
   ],
   "/cczu/jwc/:category?": [
     "stdrc"
@@ -4332,6 +4360,9 @@
   "/elecfans/soft/:atype": [
     "tian051011"
   ],
+  "/electronicsforu/:category?": [
+    "Rjnishant530"
+  ],
   "/elevenlabs/blog": [
     "ljh12138164"
   ],
@@ -4412,6 +4443,9 @@
   ],
   "/fanqienovel/page/:bookId": [
     "TonyRL"
+  ],
+  "/fanxinzhui/episodelist/:id": [
+    "dq19871123"
   ],
   "/fanxinzhui/": [
     "nczitzk"
@@ -4949,6 +4983,9 @@
   ],
   "/hbut/scs/:type": [
     "LandonLi"
+  ],
+  "/hckrnews/:filter?": [
+    "Rjnishant530"
   ],
   "/hebeimuseum/list/:type?": [
     "magazian"
@@ -5866,6 +5903,9 @@
   "/linovelib/volume/:id": [
     "rkscv"
   ],
+  "/liquidai/blog": [
+    "ljh12138164"
+  ],
   "/liquipedia/counterstrike/matches/:team": [
     "CookiePieWw"
   ],
@@ -5889,6 +5929,9 @@
   ],
   "/liveuamap/:region?": [
     "CoderSherlock"
+  ],
+  "/lmsys/blog": [
+    "ljh12138164"
   ],
   "/lntu/jwnews": [
     "ikvarxt"
@@ -8348,6 +8391,9 @@
   "/techcrunch/category/:categoryId": [
     "MilliumOrion"
   ],
+  "/techcrunch/home/:section?": [
+    "Rjnishant530"
+  ],
   "/techcrunch/news": [
     "IvanWng97"
   ],
@@ -8455,6 +8501,9 @@
   ],
   "/thehindu/topic/:topic": [
     "TonyRL"
+  ],
+  "/thelastboringslide/challenge": [
+    "Rjnishant530"
   ],
   "/theverge/:hub?": [
     "HenryQW",
@@ -12640,11 +12689,6 @@
   "/zaobao/znews/:section?": [
     "shunf4"
   ],
-  "/zhihu/hot/:category?": [
-    "nczitzk",
-    "pseudoyu",
-    "DIYgod"
-  ],
   "/zhihu/bookstore/newest": [
     "xyqfer"
   ],
@@ -12693,6 +12737,11 @@
   ],
   "/zhihu/daily/section/:sectionId": [
     "ccbikai"
+  ],
+  "/zhihu/hot/:category?": [
+    "nczitzk",
+    "pseudoyu",
+    "DIYgod"
   ],
   "/zhihu/posts/:usertype/:id": [
     "whtsky",
