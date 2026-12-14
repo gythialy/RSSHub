@@ -90,6 +90,9 @@
   "/7gogo/user/:username": [
     "hoilc"
   ],
+  "/abskoop/": [
+    "zhenhappy"
+  ],
   "/acea/publications/:type?": [
     "DIYgod"
   ],
@@ -194,9 +197,6 @@
   "/dblp/:field": [
     "ytno1"
   ],
-  "/dianping/user/:id": [
-    "pseudoyu"
-  ],
   "/dingshao/share/:shortId": [
     "TonyRL"
   ],
@@ -231,6 +231,10 @@
     "KarasuShin",
     "DIYgod",
     "DFobain"
+  ],
+  "/foreverblog/feeds": [
+    "7Wate",
+    "a180285"
   ],
   "/forwardfuture/daily": [
     "ovo-Tim"
@@ -477,9 +481,6 @@
   "/abmedia/index": [
     "Fatpandac"
   ],
-  "/abskoop/": [
-    "zhenhappy"
-  ],
   "/acg17/post/all": [
     "SunBK201"
   ],
@@ -497,6 +498,12 @@
   ],
   "/alistapart/:topic": [
     "Rjnishant530"
+  ],
+  "/amis-outlook/market-monitor": [
+    "TonyRL"
+  ],
+  "/amis-outlook/market-news-summary": [
+    "TonyRL"
   ],
   "/amz123/kx": [
     "defp"
@@ -562,6 +569,9 @@
   ],
   "/deltaio/blog": [
     "RengarLee"
+  ],
+  "/dianping/user/:id": [
+    "pseudoyu"
   ],
   "/dockerhub/build/:owner/:image/:tag?": [
     "HenryQW"
@@ -1488,6 +1498,16 @@
   ],
   "/newslaundry/subscriber-only": [
     "Rjnishant530"
+  ],
+  "/nhentai/index/:key/:keyword/:mode?": [
+    "MegrezZhu",
+    "hoilc",
+    "pseudoyu"
+  ],
+  "/nhentai/search/:keyword/:mode?": [
+    "MegrezZhu",
+    "hoilc",
+    "pseudoyu"
   ],
   "/odaily/newsflash": [
     "nczitzk"
@@ -2936,15 +2956,6 @@
   "/bjwxdxh/:type?": [
     "Misaka13514"
   ],
-  "/bjx/fd/:type": [
-    "hualiong"
-  ],
-  "/bjx/huanbao": [
-    "zsimple"
-  ],
-  "/bjx/gf/:type": [
-    "Sxuet"
-  ],
   "/blizzard/news-cn/:category?": [
     "zhangpeng2k"
   ],
@@ -3233,10 +3244,6 @@
   ],
   "/ccnu/yjs": [
     "shengmaosu"
-  ],
-  "/ccreports/article/:category?": [
-    "EsuRt",
-    "Fatpandac"
   ],
   "/cczu/jwc/:category?": [
     "stdrc"
@@ -4483,6 +4490,9 @@
   "/fda/cdrh/:titleOnly?": [
     "nczitzk"
   ],
+  "/feedtrade/weekly": [
+    "TonyRL"
+  ],
   "/ff14/zh/:type?": [
     "Kiotlin",
     "ZeroClad",
@@ -4807,6 +4817,9 @@
   "/gq/news": [
     "IvanWng97"
   ],
+  "/gq/tw/:category/:subcategory?": [
+    "johan456789"
+  ],
   "/grainoil/:category/:id": [
     "nczitzk"
   ],
@@ -4986,6 +4999,12 @@
   ],
   "/hckrnews/:filter?": [
     "Rjnishant530"
+  ],
+  "/hdmuseum/news/:type": [
+    "magazian"
+  ],
+  "/hdmuseum/exhibition/:type": [
+    "magazian"
   ],
   "/hebeimuseum/list/:type?": [
     "magazian"
@@ -6285,6 +6304,9 @@
   "/naceweb/blog/:sort?": [
     "nczitzk"
   ],
+  "/nahs/jcyj/:category?": [
+    "pseudoyu"
+  ],
   "/namoc/zhanlan": [
     "magazian"
   ],
@@ -6889,6 +6911,9 @@
   ],
   "/oo-software/changelog/:id": [
     "nczitzk"
+  ],
+  "/openclaw/releases": [
+    "xbot"
   ],
   "/openrice/:lang/hongkong/voting/top/:categoryKey": [
     "after9"
@@ -8439,6 +8464,9 @@
   "/tenant-shop/chintai/:pref?/:type?": [
     "pseudoyu"
   ],
+  "/tencent/hunyuan/research/:lang?": [
+    "ljh12138164"
+  ],
   "/tencent/pvp/newsindex/:type": [
     "Jeason0228",
     "HenryQW"
@@ -8973,6 +9001,9 @@
   ],
   "/vice/topic/:topic/:language?": [
     "K33k0"
+  ],
+  "/videogameschronicle/latest": [
+    "ljh12138164"
   ],
   "/vimeo/user/:username/:cat?": [
     "MisteryMonster"
@@ -9723,6 +9754,12 @@
   "/zju/sis/:type": [
     "Alex222222222222"
   ],
+  "/zju/zjumaa/exhibition/:type": [
+    "magazian"
+  ],
+  "/zju/zjumaa/notice": [
+    "magazian"
+  ],
   "/zjut/design/:type": [
     "yikZero"
   ],
@@ -10211,6 +10248,15 @@
   ],
   "/bjnews/column/:column": [
     "dzx-dzx"
+  ],
+  "/bjx/fd/:type": [
+    "hualiong"
+  ],
+  "/bjx/huanbao": [
+    "zsimple"
+  ],
+  "/bjx/gf/:type": [
+    "Sxuet"
   ],
   "/bloomberg/authors/:id/:slug/:source?": [
     "josh",
@@ -11918,16 +11964,6 @@
   "/nciae/xsxx": [
     "SunShinenny"
   ],
-  "/nhentai/index/:key/:keyword/:mode?": [
-    "MegrezZhu",
-    "hoilc",
-    "pseudoyu"
-  ],
-  "/nhentai/search/:keyword/:mode?": [
-    "MegrezZhu",
-    "hoilc",
-    "pseudoyu"
-  ],
   "/nintendo/eshop/jp": [
     "HFO4"
   ],
@@ -12698,9 +12734,6 @@
   "/zhihu/pin/hotlist": [
     "xyqfer"
   ],
-  "/zhihu/people/pins/:id": [
-    "xyqfer"
-  ],
   "/zhihu/xhu/people/answers/:hexId": [
     "JimenezLi"
   ],
@@ -12742,6 +12775,9 @@
     "nczitzk",
     "pseudoyu",
     "DIYgod"
+  ],
+  "/zhihu/people/pins/:id": [
+    "xyqfer"
   ],
   "/zhihu/posts/:usertype/:id": [
     "whtsky",

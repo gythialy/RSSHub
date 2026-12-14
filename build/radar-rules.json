@@ -229,6 +229,19 @@
       }
     ]
   },
+  "ahhhhfs.com": {
+    "_name": "A 姐分享",
+    ".": [
+      {
+        "title": "存档列表",
+        "docs": "https://docs.rsshub.app/routes/abskoop",
+        "source": [
+          "/"
+        ],
+        "target": "/abskoop/"
+      }
+    ]
+  },
   "acea.auto": {
     "_name": "ACEA",
     "www": [
@@ -678,29 +691,6 @@
       }
     ]
   },
-  "dianping.com": {
-    "_name": "大众点评",
-    ".": [
-      {
-        "title": "用户动态",
-        "docs": "https://docs.rsshub.app/routes/dianping",
-        "source": [
-          "/member/:id"
-        ],
-        "target": "/dianping/dianping/user/:id"
-      }
-    ],
-    "m": [
-      {
-        "title": "用户动态",
-        "docs": "https://docs.rsshub.app/routes/dianping",
-        "source": [
-          "/userprofile/:id"
-        ],
-        "target": "/dianping/dianping/user/:id"
-      }
-    ]
-  },
   "dingshao.cn": {
     "_name": "盯梢",
     "www": [
@@ -778,6 +768,19 @@
           "/profile/:uid"
         ],
         "target": "/follow/profile/:uid"
+      }
+    ]
+  },
+  "foreverblog.cn": {
+    "_name": "十年之约",
+    "www": [
+      {
+        "title": "最新文章",
+        "docs": "https://docs.rsshub.app/routes/foreverblog",
+        "source": [
+          "/feeds.html"
+        ],
+        "target": "/foreverblog/feeds"
       }
     ]
   },
@@ -1471,19 +1474,6 @@
       }
     ]
   },
-  "ahhhhfs.com": {
-    "_name": "A 姐分享",
-    ".": [
-      {
-        "title": "存档列表",
-        "docs": "https://docs.rsshub.app/routes/abskoop",
-        "source": [
-          "/"
-        ],
-        "target": "/abskoop/"
-      }
-    ]
-  },
   "acg17.com": {
     "_name": "ACG17",
     ".": [
@@ -1515,6 +1505,27 @@
           "/blog/topic/:topic"
         ],
         "target": "/alistapart/:topic"
+      }
+    ]
+  },
+  "amis-outlook.org": {
+    "_name": "Agricultural Market Information System (AMIS)",
+    "www": [
+      {
+        "title": "Market Monitor Archive",
+        "docs": "https://docs.rsshub.app/routes/amis-outlook",
+        "source": [
+          "/market-monitor"
+        ],
+        "target": "/amis-outlook/market-monitor"
+      },
+      {
+        "title": "Market News Summary",
+        "docs": "https://docs.rsshub.app/routes/amis-outlook",
+        "source": [
+          "/home"
+        ],
+        "target": "/amis-outlook/market-news-summary"
       }
     ]
   },
@@ -1744,6 +1755,29 @@
           "/blog"
         ],
         "target": "/deltaio/blog"
+      }
+    ]
+  },
+  "dianping.com": {
+    "_name": "大众点评",
+    ".": [
+      {
+        "title": "用户动态",
+        "docs": "https://docs.rsshub.app/routes/dianping",
+        "source": [
+          "/member/:id"
+        ],
+        "target": "/dianping/dianping/user/:id"
+      }
+    ],
+    "m": [
+      {
+        "title": "用户动态",
+        "docs": "https://docs.rsshub.app/routes/dianping",
+        "source": [
+          "/userprofile/:id"
+        ],
+        "target": "/dianping/dianping/user/:id"
       }
     ]
   },
@@ -4649,6 +4683,27 @@
           "/subscriber-only"
         ],
         "target": "/newslaundry/subscriber-only"
+      }
+    ]
+  },
+  "nhentai.net": {
+    "_name": "nhentai",
+    ".": [
+      {
+        "title": "Filter",
+        "docs": "https://docs.rsshub.app/routes/nhentai",
+        "source": [
+          "/:key/:keyword"
+        ],
+        "target": "/nhentai/index/:key/:keyword"
+      },
+      {
+        "title": "Advanced Search",
+        "docs": "https://docs.rsshub.app/routes/nhentai",
+        "source": [
+          "/search/"
+        ],
+        "target": "/nhentai/search/:keyword/:mode?"
       }
     ]
   },
@@ -13626,14 +13681,14 @@
       }
     ]
   },
-  "baobua.com": {
+  "baobua.net": {
     "_name": "BaoBua",
     ".": [
       {
         "title": "Category",
         "docs": "https://docs.rsshub.app/routes/baobua",
         "source": [
-          "/cat/:category"
+          "/category/:category"
         ],
         "target": "/baobua/category/:category"
       },
@@ -14016,20 +14071,6 @@
       }
     ]
   },
-  "bjx.com.cn": {
-    "_name": "北极星电力网",
-    "huanbao": [
-      {
-        "title": "环保要闻",
-        "docs": "https://docs.rsshub.app/routes/bjx",
-        "source": [
-          "/yw",
-          "/"
-        ],
-        "target": "/bjx/huanbao"
-      }
-    ]
-  },
   "blizzard.cn": {
     "_name": "Blizzard",
     "ow": [
@@ -14081,13 +14122,13 @@
     ]
   },
   "blogread.cn": {
-    "_name": "技术头条",
+    "_name": "IT博客技术大学习",
     ".": [
       {
         "title": "最新文章",
         "docs": "https://docs.rsshub.app/routes/blogread",
         "source": [
-          "/news/newest.php"
+          "/it/newest"
         ],
         "target": "/blogread/newest"
       }
@@ -15896,115 +15937,6 @@
           "/"
         ],
         "target": "/ccnu/yjs"
-      }
-    ]
-  },
-  "ccreports.com.cn": {
-    "_name": "消费者报道",
-    "www": [
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/"
-        ],
-        "target": "/ccreports/article/health"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/food/"
-        ],
-        "target": "/ccreports/article/food"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/health/"
-        ],
-        "target": "/ccreports/article/health"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/rihua/"
-        ],
-        "target": "/ccreports/article/rihua"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/baby/"
-        ],
-        "target": "/ccreports/article/baby"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/electron/"
-        ],
-        "target": "/ccreports/article/electron"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/homeElect/"
-        ],
-        "target": "/ccreports/article/homeElect"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/home/"
-        ],
-        "target": "/ccreports/article/home"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/homeTool/"
-        ],
-        "target": "/ccreports/article/homeTool"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/zerenluntan/"
-        ],
-        "target": "/ccreports/article/zerenluntan"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/xiaofeidiaocha/"
-        ],
-        "target": "/ccreports/article/xiaofeidiaocha"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/ccr/"
-        ],
-        "target": "/ccreports/article/ccr"
-      },
-      {
-        "title": "频道文章",
-        "docs": "https://docs.rsshub.app/routes/ccreports",
-        "source": [
-          "/goodthings/"
-        ],
-        "target": "/ccreports/article/goodthings"
       }
     ]
   },
@@ -22668,6 +22600,19 @@
       }
     ]
   },
+  "feedtrade.com.cn": {
+    "_name": "中国饲料行业信息网",
+    "www": [
+      {
+        "title": "饲料周报",
+        "docs": "https://docs.rsshub.app/routes/feedtrade",
+        "source": [
+          "/module/subscription/web/project/index"
+        ],
+        "target": "/feedtrade/weekly"
+      }
+    ]
+  },
   "sdo.com": {
     "_name": "FINAL FANTASY XIV",
     "ff.web": [
@@ -24285,6 +24230,19 @@
       }
     ]
   },
+  "gq.com.tw": {
+    "_name": "GQ",
+    "www": [
+      {
+        "title": "台灣",
+        "docs": "https://docs.rsshub.app/routes/gq",
+        "source": [
+          "/:category/:subcategory"
+        ],
+        "target": "/gq/tw/:category/:subcategory?"
+      }
+    ]
+  },
   "grainoil.com.cn": {
     "_name": "国家粮油信息中心",
     "load": [
@@ -25429,6 +25387,27 @@
           "/"
         ],
         "target": "/hckrnews/"
+      }
+    ]
+  },
+  "hdmuseum.cn": {
+    "_name": "Handan Museum",
+    "www": [
+      {
+        "title": "News",
+        "docs": "https://docs.rsshub.app/routes/hdmuseum",
+        "source": [
+          "/about/news/:type"
+        ],
+        "target": "/hdmuseum/news/:type"
+      },
+      {
+        "title": "Exhibition",
+        "docs": "https://docs.rsshub.app/routes/hdmuseum",
+        "source": [
+          "/exhibition/:type"
+        ],
+        "target": "/hdmuseum/exhibition/:type"
       }
     ]
   },
@@ -36105,7 +36084,7 @@
   },
   "my-formosa.com.tw": {
     "_name": "美麗島電子報",
-    "m": [
+    ".": [
       {
         "title": "首頁",
         "docs": "https://docs.rsshub.app/routes/my-formosa",
@@ -36189,6 +36168,19 @@
           "/"
         ],
         "target": "/myfigurecollection/:category?/:language?"
+      }
+    ]
+  },
+  "nahs.org.cn": {
+    "_name": "全国畜牧总站",
+    "www": [
+      {
+        "title": "监测预警",
+        "docs": "https://docs.rsshub.app/routes/nahs",
+        "source": [
+          "/jcyj/:category/"
+        ],
+        "target": "/nahs/jcyj/:category"
       }
     ]
   },
@@ -38993,6 +38985,19 @@
           "/"
         ],
         "target": "/onet/news"
+      }
+    ]
+  },
+  "openclaw.ai": {
+    "_name": "OpenClaw",
+    "docs": [
+      {
+        "title": "Release Notes",
+        "docs": "https://docs.rsshub.app/routes/openclaw",
+        "source": [
+          "/releases"
+        ],
+        "target": "/openclaw/releases"
       }
     ]
   },
@@ -48741,6 +48746,17 @@
   },
   "tencent.com": {
     "_name": "腾讯",
+    "hunyuan": [
+      {
+        "title": "Hunyuan Research",
+        "docs": "https://docs.rsshub.app/routes/tencent",
+        "source": [
+          "/research",
+          "/blog"
+        ],
+        "target": "/tencent/hunyuan/research"
+      }
+    ],
     "cloud": [
       {
         "title": "开发者社区专栏",
@@ -50673,6 +50689,20 @@
       }
     ]
   },
+  "videogameschronicle.com": {
+    "_name": "VGC (Video Games Chronicle)",
+    "www": [
+      {
+        "title": "Latest articles",
+        "docs": "https://docs.rsshub.app/routes/videogameschronicle",
+        "source": [
+          "/",
+          "/feed/"
+        ],
+        "target": "/videogameschronicle/latest"
+      }
+    ]
+  },
   "vimeo.com": {
     "_name": "Vimeo",
     ".": [
@@ -52471,6 +52501,29 @@
       }
     ]
   },
+  "zju.edu.cn": {
+    "_name": "浙江大学",
+    "zjumaa": [
+      {
+        "title": "展览信息",
+        "docs": "https://docs.rsshub.app/routes/zju",
+        "source": [
+          "/:type/list.htm",
+          "/:type"
+        ],
+        "target": "/zju/zjumaa/exhibition/:type"
+      },
+      {
+        "title": "通知公告",
+        "docs": "https://docs.rsshub.app/routes/zju",
+        "source": [
+          "/71798/list.htm",
+          "/71798"
+        ],
+        "target": "/zju/zjumaa/notice"
+      }
+    ]
+  },
   "zjut.edu.cn": {
     "_name": "浙江工业大学",
     "www": [
@@ -52842,7 +52895,7 @@
       }
     ]
   },
-  "hao6v.me": {
+  "hao6v.cc": {
     "_name": "6v 电影",
     "www": [
       {
@@ -53834,6 +53887,20 @@
           "/column/:column"
         ],
         "target": "/bjnews/column/:column"
+      }
+    ]
+  },
+  "bjx.com.cn": {
+    "_name": "北极星电力网",
+    "huanbao": [
+      {
+        "title": "环保要闻",
+        "docs": "https://docs.rsshub.app/routes/bjx",
+        "source": [
+          "/yw",
+          "/"
+        ],
+        "target": "/bjx/huanbao"
       }
     ]
   },
@@ -60843,27 +60910,6 @@
       }
     ]
   },
-  "nhentai.net": {
-    "_name": "nhentai",
-    ".": [
-      {
-        "title": "Filter",
-        "docs": "https://docs.rsshub.app/routes/nhentai",
-        "source": [
-          "/:key/:keyword"
-        ],
-        "target": "/nhentai/index/:key/:keyword"
-      },
-      {
-        "title": "Advanced Search",
-        "docs": "https://docs.rsshub.app/routes/nhentai",
-        "source": [
-          "/search/"
-        ],
-        "target": "/nhentai/search/:keyword/:mode?"
-      }
-    ]
-  },
   "nintendo.co.jp": {
     "_name": "Nintendo",
     ".": [
@@ -63359,14 +63405,6 @@
     "_name": "知乎",
     "www": [
       {
-        "title": "用户想法",
-        "docs": "https://docs.rsshub.app/routes/zhihu",
-        "source": [
-          "/people/:id/pins"
-        ],
-        "target": "/zhihu/people/pins/:id"
-      },
-      {
         "title": "xhu - 收藏夹",
         "docs": "https://docs.rsshub.app/routes/zhihu",
         "source": [
@@ -63413,6 +63451,14 @@
           "/people/:id/answers"
         ],
         "target": "/zhihu/people/answers/:id"
+      },
+      {
+        "title": "用户想法",
+        "docs": "https://docs.rsshub.app/routes/zhihu",
+        "source": [
+          "/people/:id/pins"
+        ],
+        "target": "/zhihu/people/pins/:id"
       },
       {
         "title": "用户文章",
