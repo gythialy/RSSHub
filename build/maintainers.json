@@ -9934,6 +9934,34 @@
     "leyuuu",
     "Fatpandac"
   ],
+  "/sehuatang/bt/:subforumid?": [
+    "qiwihui",
+    "junfengP",
+    "nczitzk"
+  ],
+  "/sehuatang/picture/:subforumid": [
+    "qiwihui",
+    "junfengP",
+    "nczitzk"
+  ],
+  "/sehuatang/:subforumid?/:type?": [
+    "qiwihui",
+    "junfengP",
+    "nczitzk"
+  ],
+  "/sehuatang/:subforumid?": [
+    "qiwihui",
+    "junfengP",
+    "nczitzk"
+  ],
+  "/sehuatang": [
+    "qiwihui",
+    "junfengP",
+    "nczitzk"
+  ],
+  "/sehuatang/user/:uid": [
+    "JamYiz"
+  ],
   "/semiconductors/:category{.+}?": [
     "nczitzk"
   ],
@@ -13104,33 +13132,5 @@
   ],
   "/tophub/list/:id": [
     "akynazh"
-  ],
-  "/sehuatang/user/:uid": [
-    "JamYiz"
-  ],
-  "/sehuatang/bt/:subforumid?": [
-    "qiwihui",
-    "junfengP",
-    "nczitzk"
-  ],
-  "/sehuatang/picture/:subforumid": [
-    "qiwihui",
-    "junfengP",
-    "nczitzk"
-  ],
-  "/sehuatang/:subforumid?/:type?": [
-    "qiwihui",
-    "junfengP",
-    "nczitzk"
-  ],
-  "/sehuatang/:subforumid?": [
-    "qiwihui",
-    "junfengP",
-    "nczitzk"
-  ],
-  "/sehuatang": [
-    "qiwihui",
-    "junfengP",
-    "nczitzk"
   ]
 }
