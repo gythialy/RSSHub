@@ -1139,6 +1139,7 @@ export type RoutePath =
   | `/etherscan/transactions/:address`
   | `/etoland/:bo_table`
   | `/eurogamer/:category?`
+  | `/europa/ercc/maps`
   | `/europapress/:category?`
   | `/europechinese/latest`
   | `/eventbrite/:region/:eventType?/:includePromoted?`
@@ -1824,6 +1825,7 @@ export type RoutePath =
   | `/icity/imuseum/:city/:type?`
   | `/icourse163/newest`
   | `/idaily/:language?`
+  | `/idaily/today/:language?`
   | `/idolmaster/news/:routeParams?`
   | `/idolypride/news`
   | `/idownloadblog/`
@@ -2774,6 +2776,7 @@ export type RoutePath =
   | `/pingwest/tag/:tag/:type/:option?`
   | `/pingwest/user/:uid/:type?/:option?`
   | `/pinterest/user/:username/:type?`
+  | `/pitchfork/`
   | `/pixabay/search/:q/:order?`
   | `/pixelstech/feed/:topic?`
   | `/pixiv/novel/series/:id`
@@ -3255,6 +3258,7 @@ export type RoutePath =
   | `/south-plus/forum/:fid?`
   | `/southcn/nfapp/column/:column?`
   | `/southcn/nfapp/reporter/:reporter`
+  | `/southseattleemerald/:section?`
   | `/soweather/warn`
   | `/spankbang/new_videos`
   | `/speedrun/games`
@@ -3631,6 +3635,7 @@ export type RoutePath =
   | `/unipd/ilbolive/news`
   | `/uniqlo/new/:country/:category`
   | `/unit-image/films/:type?`
+  | `/unitree/news/:lang?`
   | `/unraid/community-apps`
   | `/unusualwhales/news`
   | `/upc/jsj/:type`
